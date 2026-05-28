@@ -3,34 +3,36 @@ globalVariables:
 
 stages:
 
-  Drift_Detection-TABLES:
-    actions:
-    #TABLE Drift
-    - type: liquibase
-      command: diff
-      cmdArgs: {
-          # reference-url: "offline:sqlserver?snapshot=output/SNAPSHOT.json", 
-          # reference-url: "jdbc:sqlserver://demo-db1-win.liquibase.net:1433;databaseName=NPT_QA;encrypt=false",
-          diff-types: "catalogs, checkconstraints, columns, databasepackage, databasepackagebody, foreignkeys, functions, indexes, primarykeys, sequences, storedprocedures, tables, synonyms, triggers, uniqueconstraints, views",
-          # diff-types: "tables,columns",
-          drift-severity-changed: "0",
-          drift-severity-missing: "0",
-          drift-severity-unexpected: "0"
-      }
-      globalArgs: {
-          mirror-console-messages-to-log: "true",
-          reports-enabled: "true",
-          reports-path: "Drift_Reports",
-          reports-name: "PRODtoDEV_drift-report-tables.html"
-      }
+  # Drift_Detection-TABLES:
+  #   actions:
+  #   #TABLE Drift
+  #   - type: liquibase
+  #     command: diff
+  #     cmdArgs: {
+  #         # reference-url: "offline:sqlserver?snapshot=output/SNAPSHOT.json", 
+  #         # reference-url: "jdbc:sqlserver://demo-db1-win.liquibase.net:1433;databaseName=NPT_QA;encrypt=false",
+  #         diff-types: "catalogs, checkconstraints, columns, databasepackage, databasepackagebody, foreignkeys, functions, indexes, primarykeys, sequences, storedprocedures, tables, synonyms, triggers, uniqueconstraints, views",
+  #         # diff-types: "tables,columns",
+  #         drift-severity-changed: "0",
+  #         drift-severity-missing: "0",
+  #         drift-severity-unexpected: "0"
+  #     }
+  #     globalArgs: {
+  #         mirror-console-messages-to-log: "true",
+  #         reports-enabled: "true",
+  #         reports-path: "Drift_Reports",
+  #         reports-name: "PRODtoDEV_drift-report-tables.html"
+  #     }
         
-    - type: liquibase
-      command: diff-changelog
-      cmdArgs: { 
-                changelog-file: "Drift_Reports/PRODtoDEV_drift-report-tables.mssql.sql",
-                diff-types: "catalogs, checkconstraints, columns, databasepackage, databasepackagebody, foreignkeys, functions, indexes, primarykeys, sequences, storedprocedures, tables, synonyms, triggers, uniqueconstraints, views"
-                # diff-types: "tables,columns"
-              }
+  # Changlog_Diff:
+  #   actions:
+  #     - type: liquibase
+  #       command: diff-changelog
+  #       cmdArgs: { 
+  #               changelog-file: "Drift_Reports/PRODtoDEV_drift-report-tables.mssql.sql",
+  #               diff-types: "catalogs, checkconstraints, columns, databasepackage, databasepackagebody, foreignkeys, functions, indexes, primarykeys, sequences, storedprocedures, tables, synonyms, triggers, uniqueconstraints, views"
+  #               # diff-types: "tables,columns"
+  #             }
 
 
   Baseline:

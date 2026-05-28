@@ -1,5 +1,9 @@
 databaseChangeLog:
 
 - includeAll:
-    path: pre-deploy
+    path: pre-deploy-tables
+    relativeToChangelogFile: true
+
+- includeAll:
+    path: pre-deploy-procedures
     relativeToChangelogFile: true
