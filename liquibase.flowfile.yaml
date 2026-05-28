@@ -29,7 +29,7 @@ stages:
   #     - type: liquibase
   #       command: diff-changelog
   #       cmdArgs: { 
-  #               changelog-file: "Drift_Reports/PRODtoDEV_drift-report-tables.mssql.sql",
+  #               changelog-file: "Drift_Reports/PRODtoDEV_drift-report-tables.oracle.sql",
   #               diff-types: "catalogs, checkconstraints, columns, databasepackage, databasepackagebody, foreignkeys, functions, indexes, primarykeys, sequences, storedprocedures, tables, synonyms, triggers, uniqueconstraints, views"
   #               # diff-types: "tables,columns"
   #             }
@@ -40,6 +40,7 @@ stages:
       - type: liquibase
         command: generate-changelog
         cmdArgs: {  url: "${PROD_URL}", 
+                    object-changelogs: "all",
                     changelog-file: "Baseline/BASELINE.oracle.sql"
                   }
 
